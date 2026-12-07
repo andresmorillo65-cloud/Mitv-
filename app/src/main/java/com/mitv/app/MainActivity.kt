@@ -10,13 +10,17 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -37,7 +41,7 @@ val BUILT_IN_SOURCES = listOf(
     Source("Pluto TV", "https://i.mjh.nz/PlutoTV/all.m3u8"),
     Source("Samsung TV Plus", "https://i.mjh.nz/SamsungTVPlus/all.m3u8"),
 )
-const val DEFAULT_LIST = BUILT_IN_SOURCES[0].url
+val DEFAULT_LIST = BUILT_IN_SOURCES[0].url
 
 class VM : ViewModel() {
     var channels by mutableStateOf<List<Channel>>(emptyList())
@@ -152,5 +156,21 @@ fun Player(ch: Channel, onClose: () -> Unit) {
         setMediaItem(MediaItem.fromUri(ch.url)); prepare(); playWhenReady = true } }
     DisposableEffect(Unit) { onDispose { player.release() } }
     BackHandler(onBack = onClose)
-    AndroidView({ PlayerView(it).apply { this.player = player } }, Modifier.fillMaxSize())
+    Box(Modifier.fillMaxSize()) {
+        AndroidView({ PlayerView(it).apply { this.player = player } }, Modifier.fillMaxSize())
+        Surface(
+            onClick = onClose,
+            shape = CircleShape,
+            color = Color.Black.copy(alpha = 0.55f),
+            modifier = Modifier
+                .padding(16.dp)
+                .statusBarsPadding()
+                .size(44.dp)
+                .align(Alignment.TopStart)
+        ) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Volver", tint = Color.White)
+            }
+        }
+    }
 }
