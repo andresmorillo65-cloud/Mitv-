@@ -34,12 +34,20 @@ import androidx.media3.ui.PlayerView
 import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
 
-data class Source(val name: String, val url: String)
+data class Source(val name: String, val url: String, val keepGroups: Set<String>? = null)
+
+val HISPANIC_COUNTRIES = setOf(
+    "Argentina", "Bolivia", "Chile", "Colombia", "Costa Rica", "Cuba",
+    "Dominican Republic", "Ecuador", "El Salvador", "Guatemala", "Honduras",
+    "Mexico", "Nicaragua", "Panama", "Paraguay", "Peru", "Puerto Rico",
+    "Spain", "Uruguay", "Venezuela",
+)
 
 val BUILT_IN_SOURCES = listOf(
     Source("iptv-org", "https://iptv-org.github.io/iptv/index.m3u"),
     Source("Pluto TV", "https://i.mjh.nz/PlutoTV/all.m3u8"),
     Source("Samsung TV Plus", "https://i.mjh.nz/SamsungTVPlus/all.m3u8"),
+    Source("Países hispanos", "https://iptv-org.github.io/iptv/index.country.m3u", HISPANIC_COUNTRIES),
 )
 val DEFAULT_LIST = BUILT_IN_SOURCES[0].url
 
@@ -49,10 +57,10 @@ class VM : ViewModel() {
     var error by mutableStateOf<String?>(null)
     var favs by mutableStateOf<Set<String>>(emptySet())
 
-    fun load(url: String) = viewModelScope.launch {
+    fun load(url: String, keepGroups: Set<String>? = null) = viewModelScope.launch {
         loading = true; error = null
         runCatching { M3u.load(url) }
-            .onSuccess { channels = it }
+            .onSuccess { list -> channels = if (keepGroups == null) list else list.filter { it.group in keepGroups } }
             .onFailure { error = "No se pudo cargar la lista" }
         loading = false
     }
@@ -79,7 +87,10 @@ fun App(vm: VM = viewModel()) {
 
     LaunchedEffect(Unit) {
         vm.favs = prefs.getStringSet("favs", emptySet())!!
-        if (vm.channels.isEmpty()) vm.load(listUrl)
+        if (vm.channels.isEmpty()) {
+            val keep = BUILT_IN_SOURCES.find { it.name == sourceName }?.keepGroups
+            vm.load(listUrl, keep)
+        }
     }
 
     playing?.let { Player(it) { playing = null }; return }
@@ -101,7 +112,7 @@ fun App(vm: VM = viewModel()) {
                     FilterChip(src.name == sourceName, {
                         sourceName = src.name; listUrl = src.url
                         prefs.edit().putString("sourceName", src.name).putString("url", src.url).apply()
-                        group = "Todos"; vm.load(src.url)
+                        group = "Todos"; vm.load(src.url, src.keepGroups)
                     }, { Text(src.name) })
                 }
                 item { FilterChip(sourceName == "Personalizada", { settings = true }, { Text("Personalizada") }) }
