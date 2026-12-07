@@ -30,7 +30,14 @@ import androidx.media3.ui.PlayerView
 import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
 
-const val DEFAULT_LIST = "https://iptv-org.github.io/iptv/index.m3u"
+data class Source(val name: String, val url: String)
+
+val BUILT_IN_SOURCES = listOf(
+    Source("iptv-org", "https://iptv-org.github.io/iptv/index.m3u"),
+    Source("Pluto TV", "https://i.mjh.nz/PlutoTV/all.m3u8"),
+    Source("Samsung TV Plus", "https://i.mjh.nz/SamsungTVPlus/all.m3u8"),
+)
+const val DEFAULT_LIST = BUILT_IN_SOURCES[0].url
 
 class VM : ViewModel() {
     var channels by mutableStateOf<List<Channel>>(emptyList())
@@ -60,6 +67,7 @@ fun App(vm: VM = viewModel()) {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("mitv", Context.MODE_PRIVATE) }
     var listUrl by remember { mutableStateOf(prefs.getString("url", DEFAULT_LIST)!!) }
+    var sourceName by remember { mutableStateOf(prefs.getString("sourceName", BUILT_IN_SOURCES[0].name)!!) }
     var query by remember { mutableStateOf("") }
     var group by remember { mutableStateOf("Todos") }
     var playing by remember { mutableStateOf<Channel?>(null) }
@@ -84,6 +92,16 @@ fun App(vm: VM = viewModel()) {
         })
     }) { pad ->
         Column(Modifier.padding(pad)) {
+            LazyRow(contentPadding = PaddingValues(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(BUILT_IN_SOURCES) { src ->
+                    FilterChip(src.name == sourceName, {
+                        sourceName = src.name; listUrl = src.url
+                        prefs.edit().putString("sourceName", src.name).putString("url", src.url).apply()
+                        group = "Todos"; vm.load(src.url)
+                    }, { Text(src.name) })
+                }
+                item { FilterChip(sourceName == "Personalizada", { settings = true }, { Text("Personalizada") }) }
+            }
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(8.dp),
                 placeholder = { Text("Buscar canal") }, singleLine = true,
                 leadingIcon = { Icon(Icons.Default.Search, null) })
@@ -120,7 +138,9 @@ fun App(vm: VM = viewModel()) {
             title = { Text("URL de lista M3U") },
             text = { OutlinedTextField(tmp, { tmp = it }, singleLine = true) },
             confirmButton = { TextButton({
-                listUrl = tmp; prefs.edit().putString("url", tmp).apply(); settings = false; vm.load(tmp)
+                listUrl = tmp; sourceName = "Personalizada"
+                prefs.edit().putString("url", tmp).putString("sourceName", "Personalizada").apply()
+                settings = false; vm.load(tmp)
             }) { Text("Cargar") } })
     }
 }
