@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatitasShop – Productos para mascotas</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#fff8f0;color:#333}
+header{background:#ff7a3d;color:#fff;text-align:center;padding:40px 16px}
+header h1{font-size:2rem}
+header p{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:1000px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:12px;padding:16px;text-align:center;box-shadow:0 2px 8px #0001}
+.emoji{font-size:64px}
+.card h3{margin:8px 0 4px;font-size:1.05rem}
+.card p{font-size:.9rem;color:#666;min-height:40px}
+.price{font-size:1.3rem;font-weight:bold;color:#ff7a3d;margin:8px 0}
+.btn{display:block;background:#25d366;color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold}
+footer{text-align:center;padding:24px;color:#888;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐾 PatitasShop</h1>
+  <p>Todo lo que tu mascota necesita, a buen precio</p>
+</header>
+<main class="grid" id="productos"></main>
+<footer>Pedidos por WhatsApp · Envíos a todo el país</footer>
+<script>
+// === EDITA AQUÍ ===
+const WHATSAPP = "5210000000000"; // tu número con código de país, sin + ni espacios
+const MONEDA = "$";
+const productos = [
+  {emoji:"🐕", nombre:"Correa retráctil", desc:"5 metros, agarre cómodo", precio:12},
+  {emoji:"🪮", nombre:"Cepillo quita pelos", desc:"Para perros y gatos", precio:8},
+  {emoji:"🥣", nombre:"Comedero antivoracidad", desc:"Come más lento, mejor digestión", precio:10},
+  {emoji:"🐱", nombre:"Juguete láser para gatos", desc:"Diversión automática", precio:9},
+  {emoji:"🛏️", nombre:"Cama acolchada", desc:"Suave y lavable", precio:25},
+  {emoji:"💧", nombre:"Bebedero fuente", desc:"Agua fresca siempre", precio:20},
+  {emoji:"🦴", nombre:"Juguete mordedor", desc:"Resistente, cuida los dientes", precio:6},
+  {emoji:"🧥", nombre:"Abrigo para perro", desc:"Ideal para el frío", precio:14}
+];
+// ==================
+const cont = document.getElementById("productos");
+productos.forEach(p=>{
+  const msg = encodeURIComponent(`Hola, quiero pedir: ${p.nombre} (${MONEDA}${p.precio})`);
+  cont.insertAdjacentHTML("beforeend",
+   `<div class="card"><div class="emoji">${p.emoji}</div><h3>${p.nombre}</h3><p>${p.desc}</p><div class="price">${MONEDA}${p.precio}</div><a class="btn" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank">Pedir por WhatsApp</a></div>`);
+});
+</script>
+</body>
+</html>
