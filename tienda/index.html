@@ -3,120 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PatitasShop – Todo para tu mascota</title>
-<meta name="description" content="Productos para perros y gatos a buen precio. Pide por WhatsApp.">
+<title>Patitas Shop – Hogar, tecnología y mascotas</title>
+<meta name="description" content="Productos para tu hogar, tecnología y mascotas. Pide por WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23101828'/%3E%3Ccircle cx='24' cy='30' r='8' fill='%23ff6b2c'/%3E%3Ccircle cx='12' cy='22' r='4' fill='%23fff'/%3E%3Ccircle cx='19' cy='14' r='4' fill='%23fff'/%3E%3Ccircle cx='29' cy='14' r='4' fill='%23fff'/%3E%3Ccircle cx='36' cy='22' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-:root{--o:#ff6b2c;--o2:#ff9a3c;--d:#1f2433;--g:#6b7280;--bg:#fffaf5}
+:root{--o:#ff6b2c;--d:#101828;--g:#667085;--l:#eaecf0;--bg:#f9fafb}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--d)}
-nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:#fffffff2;backdrop-filter:blur(8px);box-shadow:0 1px 12px #0001}
-.logo{font-weight:800;font-size:1.4rem}.logo span{color:var(--o)}
-.nav-btn{background:var(--d);color:#fff;text-decoration:none;padding:9px 18px;border-radius:30px;font-weight:600;font-size:.9rem}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:70px 5%;background:linear-gradient(135deg,#fff1e4,#ffe0c7);overflow:hidden}
-.tag{display:inline-block;background:#fff;color:var(--o);font-weight:700;padding:6px 14px;border-radius:30px;font-size:.85rem;box-shadow:0 2px 8px #0001}
-.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin:18px 0;font-weight:800}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--o),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--g);font-size:1.1rem;max-width:480px}
-.cta{display:inline-block;margin-top:26px;background:linear-gradient(90deg,var(--o),var(--o2));color:#fff;text-decoration:none;padding:16px 34px;border-radius:40px;font-weight:700;font-size:1.05rem;box-shadow:0 10px 24px #ff6b2c55;transition:.2s}
-.cta:hover{transform:translateY(-3px)}
-.art{position:relative;height:320px}
-.blob{position:absolute;inset:10px;border-radius:50%;background:linear-gradient(135deg,var(--o2),var(--o));opacity:.9}
-.art span{position:absolute;font-size:110px;filter:drop-shadow(0 12px 14px #0003);animation:fl 4s ease-in-out infinite}
-.art .a{left:12%;top:18%}.art .b{right:10%;top:34%;animation-delay:1.2s}.art .c{left:42%;bottom:2%;font-size:64px;animation-delay:2s}
-@keyframes fl{50%{transform:translateY(-14px)}}
-.trust{display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px;padding:22px 5%;background:#fff;box-shadow:0 2px 14px #0001;font-weight:600;font-size:.95rem}
-section{padding:60px 5%}
-h2{text-align:center;font-size:2rem;font-weight:800}
-.sub{text-align:center;color:var(--g);margin:8px 0 36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:22px;max-width:1150px;margin:auto}
-.card{position:relative;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 18px #0001;transition:.25s}
-.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0002}
-.img{display:grid;place-items:center;height:170px;font-size:78px}
-.badge{position:absolute;top:12px;left:12px;background:var(--d);color:#fff;font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:20px}
-.info{padding:18px}
-.info h3{font-size:1.08rem}
-.info p{color:var(--g);font-size:.9rem;margin:6px 0 12px;min-height:38px}
-.row{display:flex;justify-content:space-between;align-items:center}
-.price{font-size:1.4rem;font-weight:800;color:var(--o)}
-.old{color:#aaa;text-decoration:line-through;font-size:.85rem;margin-left:6px;font-weight:400}
-.btn{background:#25d366;color:#fff;text-decoration:none;padding:9px 14px;border-radius:30px;font-weight:700;font-size:.85rem}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:900px;margin:auto;text-align:center}
-.how div{background:#fff;padding:26px;border-radius:18px;box-shadow:0 4px 14px #0001}
-.how b{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:var(--o);color:#fff;font-size:1.2rem}
-.final{text-align:center;background:var(--d);color:#fff;border-radius:28px;max-width:1000px;margin:0 auto 60px;padding:50px 20px}
-.final h2{margin-bottom:10px}
-footer{text-align:center;padding:26px;color:var(--g);font-size:.85rem}
-.wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 6px 18px #0004;z-index:20}
-@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding:44px 5%}.hero p{margin:auto}.art{height:230px}.art span{font-size:80px}}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--d);line-height:1.5}
+a{text-decoration:none;color:inherit}
+.bar{background:var(--d);color:#fff;text-align:center;font-size:.8rem;padding:7px 12px}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 5%;background:#fff;border-bottom:1px solid var(--l)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;line-height:1.1}
+.logo svg{width:40px;height:40px;flex:none}
+.logo span{color:var(--o)}
+.logo small{display:block;font-size:.62rem;font-weight:600;color:var(--g);letter-spacing:.04em}
+.navbtn{background:#128c4a;color:#fff;padding:9px 16px;border-radius:8px;font-weight:700;font-size:.85rem}
+.hero{text-align:center;padding:56px 5%;background:linear-gradient(160deg,#101828,#1d2a47);color:#fff}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--o)}
+.hero p{color:#d0d5dd;margin:14px auto 24px;max-width:520px}
+.cta{display:inline-block;background:var(--o);color:#fff;padding:13px 28px;border-radius:10px;font-weight:700}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:18px 5%;background:#fff;border-bottom:1px solid var(--l);text-align:center;font-size:.88rem;font-weight:600}
+section{padding:44px 5%;max-width:1200px;margin:auto}
+h2{font-size:1.6rem;text-align:center;font-weight:800}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.tabs button{font:inherit;font-weight:700;font-size:.9rem;padding:9px 18px;border-radius:30px;border:1px solid var(--l);background:#fff;color:var(--d);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,46%),1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--l);border-radius:14px;overflow:hidden;transition:.2s}
+.card:hover{box-shadow:0 12px 28px #10182818;transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.info{display:flex;flex-direction:column;flex:1;padding:14px;border-top:1px solid var(--l)}
+.cat{font-size:.68rem;font-weight:700;color:var(--o);text-transform:uppercase;letter-spacing:.06em}
+h3{font-size:.98rem;margin:4px 0}
+.info p{font-size:.82rem;color:var(--g);flex:1}
+.price{font-size:1.25rem;font-weight:800;margin:10px 0}
+.btn{display:block;text-align:center;background:#128c4a;color:#fff;padding:10px;border-radius:8px;font-weight:700;font-size:.88rem}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px;text-align:center}
+.how div{background:#fff;border:1px solid var(--l);border-radius:14px;padding:22px}
+.how b{display:block;color:var(--o);font-size:1.5rem}
+footer{background:var(--d);color:#98a2b3;text-align:center;padding:30px 5%;font-size:.85rem}
+footer a{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
-<nav><div class="logo">🐾 Patitas<span>Shop</span></div><a class="nav-btn" id="navwa" href="#">WhatsApp</a></nav>
-
+<div class="bar">🚚 Envíos en Colombia · Pago contra entrega según tu ciudad</div>
+<nav>
+  <a class="logo" href="#">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#101828"/><circle cx="24" cy="30" r="8" fill="#ff6b2c"/><g fill="#fff"><circle cx="12" cy="22" r="4"/><circle cx="19" cy="14" r="4"/><circle cx="29" cy="14" r="4"/><circle cx="36" cy="22" r="4"/></g></svg>
+    <div>Patitas <span>Shop</span><small>HOGAR · TECNOLOGÍA · MASCOTAS</small></div>
+  </a>
+  <a class="navbtn wa" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
 <div class="hero">
-  <div>
-    <span class="tag">🐾 Para perros y gatos</span>
-    <h1>Todo para <em>consentir</em> a tu mejor amigo</h1>
-    <p>Correas, camas, juguetes y más para perros y gatos. Calidad, buen precio y pedido fácil por WhatsApp.</p>
-    <a class="cta" href="#productos">Ver productos →</a>
-  </div>
-  <div class="art"><div class="blob"></div><span class="a">🐶</span><span class="b">🐱</span><span class="c">🦴</span></div>
+  <h1>Todo lo que buscas,<br><em>en un solo lugar</em></h1>
+  <p>Productos para tu hogar, tecnología y tus mascotas. Elige y pide por WhatsApp.</p>
+  <a class="cta" href="#productos">Ver productos</a>
 </div>
-
-<div class="trust"><div>🚚 Envíos a todo el país</div><div>💬 Atención por WhatsApp</div><div>🔒 Pedido sin complicaciones</div><div>❤️ Para perros y gatos</div></div>
-
+<div class="trust"><div>🚚 Envío a domicilio</div><div>💵 Pago contra entrega</div><div>💬 Atención por WhatsApp</div><div>✅ Confirmas antes de enviar</div></div>
 <section id="productos">
-  <h2>Los más pedidos</h2>
-  <p class="sub">Toca "Pedir" y te atendemos al instante</p>
+  <h2>Nuestros productos</h2>
+  <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
 </section>
-
-<section style="background:#fff">
-  <h2>¿Cómo comprar?</h2>
-  <p class="sub">Tres pasos y listo</p>
-  <div class="how">
-    <div><b>1</b>Elige tu producto</div>
-    <div><b>2</b>Pídelo por WhatsApp</div>
-    <div><b>3</b>Recíbelo en casa</div>
-  </div>
-</section>
-
 <section>
-  <div class="final">
-    <h2>¿No encuentras lo que buscas?</h2>
-    <p style="opacity:.8;margin-bottom:22px">Escríbenos y lo conseguimos para ti.</p>
-    <a class="cta" id="finalwa" href="#" style="margin:0">Escribir por WhatsApp</a>
+  <h2>¿Cómo comprar?</h2>
+  <div class="how">
+    <div><b>1</b>Elige tu producto y toca “Pedir”</div>
+    <div><b>2</b>Te confirmamos disponibilidad y envío por WhatsApp</div>
+    <div><b>3</b>Recíbelo en tu casa</div>
   </div>
 </section>
-
-<footer>© PatitasShop · Pedidos por WhatsApp</footer>
-<a class="wa" id="floatwa" href="#" aria-label="WhatsApp">💬</a>
-
+<footer>¿No encuentras lo que buscas? <a class="wa" target="_blank" rel="noopener">Escríbenos</a><br><br>© Patitas Shop · Precios en pesos colombianos</footer>
 <script>
-// ===== EDITA AQUÍ =====
-const WHATSAPP = "573148356272"; // tu número con código de país, sin + ni espacios
-const M = "$";
-// p = precio de venta (COP)
+const WHATSAPP = "573148356272";
+const IMG = "https://d39ru7awumhhs2.cloudfront.net/colombia/products/";
+// [categoría, nombre, descripción, precio de venta COP, foto]
 const productos = [
-  {e:"🐕",n:"Correa retráctil",d:"5 metros, agarre cómodo",p:39900,b:"Perros",bg:"#ffe3d1"},
-  {e:"🪮",n:"Cepillo quita pelos",d:"Para perros y gatos",p:44900,b:"Perros y gatos",bg:"#dff3ff"},
-  {e:"🥣",n:"Comedero antivoracidad",d:"Come más lento, mejor digestión",p:55000,b:"Perros",bg:"#e7f8e0"},
-  {e:"🐱",n:"Juguete láser para gatos",d:"Diversión automática",p:42900,b:"Gatos",bg:"#f3e5ff"},
-  {e:"🛏️",n:"Cama acolchada",d:"Suave y lavable",p:69900,b:"Perros y gatos",bg:"#fff3c9"},
-  {e:"💧",n:"Bebedero fuente",d:"Agua fresca siempre",p:89900,b:"Gatos",bg:"#d9f1f7"},
-  {e:"🦴",n:"Juguete mordedor",d:"Resistente, cuida los dientes",p:34900,b:"Perros",bg:"#ffe1e6"}
+ ["Hogar","Mini aspiradora portátil","Para el carro y la casa",44900,"1775075/1745872145IMG_0075.jpg"],
+ ["Hogar","Picador de alimentos Sokany","Pica carne y verduras",74900,"2269495/85289f2f-6d2b-4751-b79f-a4e2b4eeb498.jpg"],
+ ["Hogar","Luces LED adhesivas x3","Inalámbricas, se pegan donde quieras",59900,"786608/1713410956gsc_129227557_5511182_1.avif"],
+ ["Hogar","Lámpara de tulipanes","Cúpula LED con base de madera",59900,"2330067/d1975c07-0f10-47c3-a8e9-ddb8df2c42b0.jpg"],
+ ["Tecnología","Audífonos Bluetooth M66 Pro","Inalámbricos con estuche de carga",49900,"1761697/1745342469m66pro%205%20(1).png"],
+ ["Tecnología","Reloj inteligente Y68","Pantalla táctil y Bluetooth",54900,"88216/17030150971703015097y.jpeg"],
+ ["Tecnología","Proyector HY300","Cine en casa, compacto",179900,"1840839/1749161523D_NQ_NP_993414-MLA79969783936_102024-O.webp"],
+ ["Tecnología","Proyector astronauta","Luces de galaxia para el cuarto",74900,"2020932/1765557707WhatsApp%20Image%202025-12-12%20at%2011.38.50%20AM.jpeg"],
+ ["Mascotas","Correa retráctil","Paseos cómodos y seguros",39900,"511167/1700343138IMAGEN%20001.jpg"],
+ ["Mascotas","Cepillo quita pelos y pelusas","Para ropa y muebles",44900,"2178124/1781924042A7d8e7212be0d4056acbdab72b74ba27aD.jpg"],
+ ["Mascotas","Guante quita pelos","Cepilla mientras consientes",39900,"2244638/564c485c-d17e-4260-b74f-9166bf7ba907.jpeg"],
+ ["Mascotas","Comedero lento","Ayuda a que coma más despacio",55000,"2223020/e2edeed6-a829-4606-9a41-b6ed28ab2640.png"],
+ ["Mascotas","Collar láser para gatos","Juego automático",42900,"1263029/1727465997106.PNG"],
+ ["Mascotas","Colchoneta cama 60×50","Para perro o gato; color según disponibilidad",69900,"936996/76f4b2b7-4129-4d4f-aeb9-b2756ff3bcb9.jpg"],
+ ["Mascotas","Fuente de agua con luz LED","Agua en movimiento para tu mascota",79900,"1973428/17635580371724505399Frente%20-%202024-07-30T175034.949.jpg"],
+ ["Mascotas","Bebedero portátil 4 en 1","Agua y comida para el paseo",59900,"1632084/1737211908bebedero%20para%20mascotas%204%20en%201%20-01.PNG"],
+ ["Mascotas","Mordedor hueso plano","Juguete para morder",34900,"2103123/1773090328WhatsApp%20Image%202025-10-30%20at%204.24.26%20PM%20(6).jpeg"],
+ ["Mascotas","Juguete boomerang","Para lanzar y morder",49900,"2103720/1773161155WhatsApp%20Image%202025-10-30%20at%204.24.27%20PM%20(5).jpeg"]
 ];
 const cop = n => "$" + n.toLocaleString("es-CO");
-// =======================
 const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-["navwa","finalwa","floatwa"].forEach(id=>document.getElementById(id).href=wa("Hola, quiero información"));
-document.getElementById("grid").innerHTML = productos.map(p=>`
-<div class="card"><span class="badge">${p.b}</span>
-<div class="img" style="background:${p.bg}">${p.e}</div>
-<div class="info"><h3>${p.n}</h3><p>${p.d}</p>
-<div class="row"><div class="price">${cop(p.p)}</div>
-<a class="btn" target="_blank" href="${wa(`Hola, quiero pedir: ${p.n} (${cop(p.p)})`)}">Pedir</a></div></div></div>`).join("");
+document.querySelectorAll(".wa").forEach(a => a.href = wa("Hola, quiero información"));
+const tabs = document.getElementById("tabs"), grid = document.getElementById("grid");
+function mostrar(cat){
+  grid.innerHTML = productos.filter(p => cat === "Todos" || p[0] === cat).map(([c,n,d,p,f]) => `
+  <article class="card"><img src="${IMG}${f}" alt="${n}" loading="lazy">
+  <div class="info"><span class="cat">${c}</span><h3>${n}</h3><p>${d}</p><div class="price">${cop(p)}</div>
+  <a class="btn" target="_blank" rel="noopener" href="${wa(`Hola, quiero pedir: ${n} (${cop(p)})`)}">Pedir por WhatsApp</a></div></article>`).join("");
+  [...tabs.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
+}
+["Todos","Hogar","Tecnología","Mascotas"].forEach(c => {
+  const b = document.createElement("button"); b.textContent = c; b.onclick = () => mostrar(c); tabs.append(b);
+});
+mostrar("Todos");
 </script>
 </body>
 </html>
