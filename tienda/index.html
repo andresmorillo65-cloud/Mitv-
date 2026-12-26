@@ -97,16 +97,15 @@ footer{text-align:center;padding:26px;color:var(--g);font-size:.85rem}
 // ===== EDITA AQUÍ =====
 const WHATSAPP = "573148356272"; // tu número con código de país, sin + ni espacios
 const M = "$";
-// c = costo del proveedor (ESTIMADO, confirmar en Dropi), p = precio de venta (COP)
+// p = precio de venta (COP)
 const productos = [
-  {e:"🐕",n:"Correa retráctil",d:"5 metros, agarre cómodo",c:14000,p:39900,b:"Perros",bg:"#ffe3d1"},
-  {e:"🪮",n:"Cepillo quita pelos",d:"Para perros y gatos",c:8000,p:24900,b:"Perros y gatos",bg:"#dff3ff"},
-  {e:"🥣",n:"Comedero antivoracidad",d:"Come más lento, mejor digestión",c:9000,p:29900,b:"Perros",bg:"#e7f8e0"},
-  {e:"🐱",n:"Juguete láser para gatos",d:"Diversión automática",c:7000,p:24900,b:"Gatos",bg:"#f3e5ff"},
-  {e:"🛏️",n:"Cama acolchada",d:"Suave y lavable",c:28000,p:69900,b:"Perros y gatos",bg:"#fff3c9"},
-  {e:"💧",n:"Bebedero fuente",d:"Agua fresca siempre",c:38000,p:89900,b:"Gatos",bg:"#d9f1f7"},
-  {e:"🦴",n:"Juguete mordedor",d:"Resistente, cuida los dientes",c:4000,p:16900,b:"Perros",bg:"#ffe1e6"},
-  {e:"🧥",n:"Abrigo para perro",d:"Ideal para el frío",c:12000,p:34900,b:"Temporada",bg:"#e3e8ff"}
+  {e:"🐕",n:"Correa retráctil",d:"5 metros, agarre cómodo",p:39900,b:"Perros",bg:"#ffe3d1"},
+  {e:"🪮",n:"Cepillo quita pelos",d:"Para perros y gatos",p:44900,b:"Perros y gatos",bg:"#dff3ff"},
+  {e:"🥣",n:"Comedero antivoracidad",d:"Come más lento, mejor digestión",p:55000,b:"Perros",bg:"#e7f8e0"},
+  {e:"🐱",n:"Juguete láser para gatos",d:"Diversión automática",p:42900,b:"Gatos",bg:"#f3e5ff"},
+  {e:"🛏️",n:"Cama acolchada",d:"Suave y lavable",p:69900,b:"Perros y gatos",bg:"#fff3c9"},
+  {e:"💧",n:"Bebedero fuente",d:"Agua fresca siempre",p:89900,b:"Gatos",bg:"#d9f1f7"},
+  {e:"🦴",n:"Juguete mordedor",d:"Resistente, cuida los dientes",p:34900,b:"Perros",bg:"#ffe1e6"}
 ];
 const cop = n => "$" + n.toLocaleString("es-CO");
 // =======================

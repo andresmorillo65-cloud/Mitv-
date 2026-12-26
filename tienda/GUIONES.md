@@ -8,7 +8,6 @@ Siempre termina con: "Pídelo por WhatsApp, link en la bio".
 2. **Comedero antivoracidad** — Gancho: "Tu perro come en 10 segundos 🐕💨". Escena: perro comiendo lento.
 3. **Juguete láser para gatos** — Gancho: "Tu gato nunca se aburrirá". Escena: gato persiguiendo el punto.
 4. **Bebedero fuente** — Gancho: "¿Tu gato no toma agua?". Escena: gato bebiendo de la fuente.
-5. **Abrigo para perro** — Gancho: "Tu perro tiene frío ❄️". Escena: perro con abrigo en paseo.
 6. **Cama acolchada** — Gancho: "Así duerme un perro feliz". Escena: perro durmiendo en la cama.
 
 Calendario: 1 video al día, publica entre 6–9 pm. Repite el que mejor funcione.
