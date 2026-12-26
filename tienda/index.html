@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Patitas Shop – Hogar, tecnología y mascotas</title>
+<title>Patitas Shop – Hogar, belleza, tecnología y mascotas</title>
 <meta name="description" content="Productos para tu hogar, tecnología y mascotas. Pide por WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23101828'/%3E%3Ccircle cx='24' cy='30' r='8' fill='%23ff6b2c'/%3E%3Ccircle cx='12' cy='22' r='4' fill='%23fff'/%3E%3Ccircle cx='19' cy='14' r='4' fill='%23fff'/%3E%3Ccircle cx='29' cy='14' r='4' fill='%23fff'/%3E%3Ccircle cx='36' cy='22' r='4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -52,13 +52,13 @@ footer a{color:#fff;font-weight:700}
 <nav>
   <a class="logo" href="#">
     <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#101828"/><circle cx="24" cy="30" r="8" fill="#ff6b2c"/><g fill="#fff"><circle cx="12" cy="22" r="4"/><circle cx="19" cy="14" r="4"/><circle cx="29" cy="14" r="4"/><circle cx="36" cy="22" r="4"/></g></svg>
-    <div>Patitas <span>Shop</span><small>HOGAR · TECNOLOGÍA · MASCOTAS</small></div>
+    <div>Patitas <span>Shop</span><small>HOGAR · BELLEZA · TECNOLOGÍA · MASCOTAS</small></div>
   </a>
   <a class="navbtn wa" target="_blank" rel="noopener">WhatsApp</a>
 </nav>
 <div class="hero">
   <h1>Todo lo que buscas,<br><em>en un solo lugar</em></h1>
-  <p>Productos para tu hogar, tecnología y tus mascotas. Elige y pide por WhatsApp.</p>
+  <p>Productos para tu hogar, belleza, tecnología y tus mascotas. Elige y pide por WhatsApp.</p>
   <a class="cta" href="#productos">Ver productos</a>
 </div>
 <div class="trust"><div>🚚 Envío a domicilio</div><div>💵 Pago contra entrega</div><div>💬 Atención por WhatsApp</div><div>✅ Confirmas antes de enviar</div></div>
@@ -85,6 +85,10 @@ const productos = [
  ["Hogar","Picador de alimentos Sokany","Pica carne y verduras",74900,"2269495/85289f2f-6d2b-4751-b79f-a4e2b4eeb498.jpg"],
  ["Hogar","Luces LED adhesivas x3","Inalámbricas, se pegan donde quieras",59900,"786608/1713410956gsc_129227557_5511182_1.avif"],
  ["Hogar","Lámpara de tulipanes","Cúpula LED con base de madera",59900,"2330067/d1975c07-0f10-47c3-a8e9-ddb8df2c42b0.jpg"],
+ ["Belleza","Cepillo secador","Seca y peina en un solo paso",59900,"1841509/1763565859Frente%20-%202025-11-13T101520.439_black_days.png"],
+ ["Belleza","Rizador sin calor","Ondas mientras descansas",39900,"2073698/1770119036-1089688180629584563.jpg"],
+ ["Belleza","Masajeador facial","Para tu rutina de cuidado",44900,"1643975/1737993928masajeador%20facial%20microcorriente%2001.PNG"],
+ ["Belleza","Espejo LED de maquillaje","Espejo de mesa con luces",89900,"1907494/1756161624WhatsApp%20Image%202025-08-25%20at%2012.02.08%20PM.jpeg"],
  ["Tecnología","Audífonos Bluetooth M66 Pro","Inalámbricos con estuche de carga",44900,"1761697/1745342469m66pro%205%20(1).png"],
  ["Tecnología","Reloj inteligente Y68","Pantalla táctil y Bluetooth",49900,"88216/17030150971703015097y.jpeg"],
  ["Tecnología","Proyector HY300","Cine en casa, compacto",169900,"1840839/1749161523D_NQ_NP_993414-MLA79969783936_102024-O.webp"],
@@ -111,7 +115,7 @@ function mostrar(cat){
   <a class="btn" target="_blank" rel="noopener" href="${wa(`Hola, quiero pedir: ${n} (${cop(p)})`)}">Pedir por WhatsApp</a></div></article>`).join("");
   [...tabs.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === cat));
 }
-["Todos","Hogar","Tecnología","Mascotas"].forEach(c => {
+["Todos","Hogar","Belleza","Tecnología","Mascotas"].forEach(c => {
   const b = document.createElement("button"); b.textContent = c; b.onclick = () => mostrar(c); tabs.append(b);
 });
 mostrar("Todos");
